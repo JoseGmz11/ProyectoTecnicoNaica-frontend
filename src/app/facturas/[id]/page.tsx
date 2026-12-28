@@ -72,7 +72,13 @@ export default function DetalleFacturaPage() {
     }
   }
 
-  async function handleRevertir(abonoId: number) {
+  async function handleRevertir(abonoId: number, monto: number) {
+    const confirmado = window.confirm(
+      `¿Seguro que deseas revertir el abono #${abonoId} por ${formatMXN(monto)}?\n\nEsta acción agregará un movimiento de reverso y no se puede deshacer.`,
+    );
+
+    if (!confirmado) return;
+
     setErrorAccion(null);
     setExito(null);
 
@@ -218,7 +224,7 @@ export default function DetalleFacturaPage() {
                       <button
                         type="button"
                         disabled={yaRevertido || revirtiendoId === mov.id}
-                        onClick={() => handleRevertir(mov.id)}
+                        onClick={() => handleRevertir(mov.id, mov.monto)}
                         className="text-sm px-3 py-1 rounded border border-red-300 text-red-600 hover:bg-red-50 disabled:opacity-50"
                       >
                         {yaRevertido
