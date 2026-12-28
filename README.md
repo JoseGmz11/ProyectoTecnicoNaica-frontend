@@ -14,7 +14,7 @@ $ cd ProyectoTecnicoNaica-frontend
 $ npm install
 ```
 
-3. Configurar variables de entorno .env.local (ver archivo `.env.example`).
+3. Configurar variables de entorno .env.local (ver archivo `.env.example`): Crea un archivo .env.local tomando como base .env.example y apunta la URL al backend.
 
 4. Ejecutar el proyecto:
 	
